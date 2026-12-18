@@ -1,331 +1,75 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    
-      <title>
-        Python, GAs, TSP and a lot of Optimization ::
-        dave&#39;s site
-      </title>
-    
-    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta
-  name="description"
-  content="Together with some friends we built a python library for Genetic Algorithms (GAs), specifically aimed at constraint optimization problems. The core focus was on building a well-performing GA for solving the Travelling Salesman Problem (TSP). TSP is a commonly studied NP-hard problem in computational optimization; essentially, given a list of cities we need to determine the best possible route - the shortest possible route.
-The code can be found at: https://github."
-/>
-<meta
-  name="keywords"
-  content="dave davide montali davebit"
-/>
-<meta name="robots" content="noodp" />
-<link rel="canonical" href="https://dave.xn--tckwe/posts/genetic-algorithm-tsp/" />
-
-
-
-
-
-<link rel="stylesheet" href="https://dave.xn--tckwe/assets/style.css" />
-
-<link rel="stylesheet" href="https://dave.xn--tckwe/style.css" />
-
-
-<link
-  rel="apple-touch-icon-precomposed"
-  sizes="144x144"
-  href="https://dave.xn--tckwe/img/apple-touch-icon-144-precomposed.png"
-/>
-<link rel="shortcut icon" href="https://dave.xn--tckwe/img/favicon.png" />
-
-
-<link href="https://dave.xn--tckwe/assets/fonts/Inter-Italic.woff2" rel="preload" type="font/woff2" as="font" crossorigin="">
-<link href="https://dave.xn--tckwe/assets/fonts/Inter-Regular.woff2" rel="preload" type="font/woff2" as="font" crossorigin="">
-<link href="https://dave.xn--tckwe/assets/fonts/Inter-Medium.woff2" rel="preload" type="font/woff2" as="font" crossorigin="">
-<link href="https://dave.xn--tckwe/assets/fonts/Inter-MediumItalic.woff2" rel="preload" type="font/woff2" as="font" crossorigin="">
-<link href="https://dave.xn--tckwe/assets/fonts/Inter-Bold.woff2" rel="preload" type="font/woff2" as="font" crossorigin="">
-<link href="https://dave.xn--tckwe/assets/fonts/Inter-BoldItalic.woff2" rel="preload" type="font/woff2" as="font" crossorigin="">
-
-
-<meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:image" content="https://dave.xn--tckwe/img/network.jpg"/>
-
-<meta name="twitter:title" content="Python, GAs, TSP and a lot of Optimization"/>
-<meta name="twitter:description" content="A python library for constraint optimization problems with a number of implementations for genetic algorithm operators..."/>
-<meta name="twitter:site" content="@davebit_"/>
-
-
-
-<meta property="og:title" content="Python, GAs, TSP and a lot of Optimization" />
-<meta property="og:description" content="A python library for constraint optimization problems with a number of implementations for genetic algorithm operators..." />
-<meta property="og:type" content="article" />
-<meta property="og:url" content="https://dave.xn--tckwe/posts/genetic-algorithm-tsp/" /><meta property="og:image" content="https://dave.xn--tckwe/img/network.jpg" /><meta property="article:section" content="posts" />
-<meta property="article:published_time" content="2020-02-03T11:00:00+00:00" />
-<meta property="article:modified_time" content="2020-02-03T11:00:00+00:00" /><meta property="og:site_name" content="dave&#39;s site" />
-
-
-
-
-
-
-
-  </head>
-  <body class="dark-theme">
-    <div class="container">
-      <header class="header">
-  <span class="header__inner">
-    <a
-  href="/"
-  class="logo"
-  style="text-decoration: none;"
->
-  
-    <span class="logo__mark"><svg xmlns="http://www.w3.org/2000/svg" class="greater-icon" viewBox="0 0 44 44">
-  <path fill="none" d="M15 8l14.729 14.382L15 35.367" />
-</svg>
-</span>
-    <span class="logo__text"
-      >dave</span
-    >
-    <span class="logo__cursor"></span>
-  
-</a>
-
-    <span class="header__right">
-      
-        <nav class="menu">
-  <ul class="menu__inner menu__inner--desktop">
-    
-      
-        
-          <li><a href="/about">About</a></li>
-        
-      
-      
-      
-  </ul>
-
-  <ul class="menu__inner menu__inner--mobile">
-    
-      
-        <li><a href="/about">About</a></li>
-      
-    
-  </ul>
-</nav>
-
-        <span class="menu-trigger">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-            <path d="M0 0h24v24H0z" fill="none" />
-            <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z" />
-          </svg>
-        </span>
-      
-      <span class="theme-toggle">
-        <svg
-  class="theme-toggler"
-  width="24"
-  height="24"
-  viewBox="0 0 48 48"
-  fill="none"
-  xmlns="http://www.w3.org/2000/svg"
->
-  <path
-    d="M22 41C32.4934 41 41 32.4934 41 22C41 11.5066 32.4934 3 22
-  3C11.5066 3 3 11.5066 3 22C3 32.4934 11.5066 41 22 41ZM7 22C7
-  13.7157 13.7157 7 22 7V37C13.7157 37 7 30.2843 7 22Z"
-  />
-</svg>
-
-      </span>
-    </span>
-  </span>
-</header>
-
-
-      <div class="content">
-        
-  
-  
-
-  <div class="post">
-    <h1 class="post-title">Python, GAs, TSP and a lot of Optimization</h1>
-    <div class="post-meta">
-      
-        <span class="post-date">
-          Monday, 3 Feb, 2020
-        </span>
-
-        
-          
-        
-      
-
-      
-        <span class="post-author"
-          >— Written by Dave</span
-        >
-
-
-      
-    </div>
-
-    
-
-    
-      <figure class="post-cover">
-  
-    <img src="https://dave.xn--tckwe/img/network.jpg" alt="Python, GAs, TSP and a lot of Optimization"/>
-  
-
-  
-</figure>
-
-    
-
-    <div class="post-content">
-      
-      <p>Together with some friends we built a python library for Genetic Algorithms (GAs), specifically aimed at constraint optimization problems. The core focus was on building a well-performing GA for solving the Travelling Salesman Problem (TSP). TSP is a commonly studied NP-hard problem in computational optimization; essentially, given a list of cities we need to determine the best possible route - the shortest possible route.</p>
-<p>The code can be found at: <a href="https://github.com/daveai/GA_Library">https://github.com/daveai/GA_Library</a></p>
+<!DOCTYPE html><html lang="en" data-astro-cid-ju4pidww><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Python, GAs, TSP and a lot of Optimization · dave.コム</title><meta name="description" content="A python library for constraint optimization problems with a number of implementations for genetic algorithm operators..."><meta name="author" content="Dave"><link rel="preload" href="/_astro/inter-latin-wght-normal.B-_oQOMI.woff2" as="font" type="font/woff2" crossorigin><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="canonical" href="https://dave.xn--tckwe/posts/genetic-algorithm-tsp/"><link rel="alternate" type="application/rss+xml" title="dave.コム" href="/index.xml"><meta property="og:site_name" content="dave.コム"><meta property="og:title" content="Python, GAs, TSP and a lot of Optimization"><meta property="og:description" content="A python library for constraint optimization problems with a number of implementations for genetic algorithm operators..."><meta property="og:url" content="https://dave.xn--tckwe/posts/genetic-algorithm-tsp/"><meta property="og:type" content="article"><meta property="article:published_time" content="2020-02-03T00:00:00.000Z"><meta property="og:image" content="https://dave.xn--tckwe/_astro/network.CsMkd8pg.jpg"><script>
+      let theme = 'dark';
+      try {
+        const saved = localStorage.getItem('theme');
+        if (saved === 'dark' || saved === 'light') theme = saved;
+      } catch {}
+      document.documentElement.dataset.theme = theme;
+    </script><style>@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(/_astro/inter-latin-wght-normal.B-_oQOMI.woff2)format("woff2")}:root{color-scheme:dark;--bg:#141416;--surface:#1c1c20;--fg:#b2b2bc;--strong:#efeff2;--muted:#92929e;--line:#2b2b31;--accent:#fe5186;--sans:Inter, system-ui, sans-serif;--title-size:clamp(1.75rem, 1.1rem + 3.4vw, 3.25rem);--gutter:clamp(1.25rem, 5vw, 3rem)}:root[data-theme=light]{color-scheme:light;--bg:#fff;--surface:#f3f3f5;--fg:#414147;--strong:#17171a;--muted:#61616b;--line:#dedee2;--accent:#bb2353}*,:before,:after{box-sizing:border-box}body{background:var(--bg);min-height:100svh;color:var(--fg);font:400 1rem/1.6 var(--sans);font-feature-settings:"liga","tnum","case","calt","zero","ss01";-webkit-font-smoothing:antialiased;flex-direction:column;margin:0;display:flex}.wrap{width:100%;max-width:68rem;padding-inline:var(--gutter);margin-inline:auto}main{flex:1;padding-bottom:clamp(2.5rem,8vw,6rem)}main:not(.archive){border-top:1px solid var(--line);padding-top:clamp(2rem,5vw,4rem)}h1,h2,h3,h4{color:var(--strong);letter-spacing:-.022em;font-weight:500;line-height:1.2}h1{font-size:var(--title-size);letter-spacing:-.035em;text-wrap:balance;margin:0 0 2rem}a{color:inherit;text-underline-offset:.18em}a:hover{text-decoration-color:var(--accent)}:focus-visible{outline:2px solid var(--accent);outline-offset:4px}:target{scroll-margin-top:1.5rem}.visually-hidden{clip-path:inset(50%);width:1px;height:1px;position:absolute;overflow:hidden}img{border-radius:3px;max-width:100%;height:auto;display:block}.prose{overflow-wrap:anywhere;max-width:44rem;font-size:clamp(1rem,.95rem + .35vw,1.125rem);line-height:1.7}.prose a{color:var(--strong)}.prose :is(ul,ol){padding-left:1.2em}.prose img{margin:2rem auto}.prose pre{tab-size:4;border-radius:4px;padding:1.25rem;font:.93rem/1.65 ui-monospace,monospace;overflow-x:auto}.prose :not(pre)>code{background:var(--surface);border-radius:.15em;padding:.12em .28em;font-size:.9em}.wordmark[data-astro-cid-qisgtjgl]{min-height:2.75rem;color:var(--strong);font-weight:700;font-size:var(--logo-size,1.125rem);align-items:center;margin-left:-.375rem;margin-right:auto;line-height:1;text-decoration:none;display:inline-flex}.wordmark[data-astro-cid-qisgtjgl]:after{content:"";background:#fe5186;border-radius:1px;width:.625rem;height:1rem;margin-left:.3125rem}@media (prefers-reduced-motion:no-preference){.wordmark[data-astro-cid-qisgtjgl]:after{animation:1s step-end 3 blink}}@keyframes blink{50%{opacity:0}}header[data-astro-cid-ju4pidww],footer[data-astro-cid-ju4pidww] .wrap[data-astro-cid-ju4pidww],nav[data-astro-cid-ju4pidww]{align-items:center;display:flex}header[data-astro-cid-ju4pidww],footer[data-astro-cid-ju4pidww] .wrap[data-astro-cid-ju4pidww]{color:var(--muted);flex-wrap:wrap;justify-content:space-between;gap:0 .5rem;padding-block:clamp(.75rem,3vw,2rem);font-size:.9375rem;font-weight:500}nav[data-astro-cid-ju4pidww]{gap:clamp(0rem,2vw,1.25rem);margin-right:-.5rem}a[data-astro-cid-ju4pidww]{align-items:center;min-height:2.75rem;text-decoration:none;display:inline-flex}nav[data-astro-cid-ju4pidww] a[data-astro-cid-ju4pidww],footer[data-astro-cid-ju4pidww] a[data-astro-cid-ju4pidww]{padding:0 .5rem}a[data-astro-cid-ju4pidww]:hover,button[data-astro-cid-ju4pidww]:hover{color:var(--strong)}footer[data-astro-cid-ju4pidww]{border-top:1px solid var(--line);--logo-size:1rem}button[data-astro-cid-ju4pidww]{color:inherit;cursor:pointer;background:0 0;border:0;margin-right:-.75rem;padding:.75rem}button[data-astro-cid-ju4pidww] svg[data-astro-cid-ju4pidww]{display:block}.skip[data-astro-cid-ju4pidww]{background:var(--strong);color:var(--bg);z-index:1;padding:.75rem;position:absolute;top:-5rem;left:1rem}.skip[data-astro-cid-ju4pidww]:focus{top:1rem}@media (width<=23rem){nav[data-astro-cid-ju4pidww]{gap:0}nav[data-astro-cid-ju4pidww] a[data-astro-cid-ju4pidww]{padding-inline:.35rem;font-size:.85rem}}
+article[data-astro-cid-ruv7hgo6]{max-width:53rem;margin-inline:auto}time[data-astro-cid-ruv7hgo6]{color:var(--muted);font-size:.9375rem}h1[data-astro-cid-ruv7hgo6]{margin-block:.5rem 2rem}.prose[data-astro-cid-ruv7hgo6]{max-width:44rem;margin:2rem auto}.archive[data-astro-cid-ruv7hgo6]{margin-top:2rem;display:inline-block}
+</style><style>.tour[data-astro-cid-hsrnp743]{color:var(--fg);border:1px solid var(--line);font:.93rem/1.5 var(--sans);border-radius:12px;margin:2rem 0;padding:clamp(.75rem,3vw,1.4rem)}.controls[data-astro-cid-hsrnp743]{flex-wrap:wrap;align-items:center;gap:.5rem;display:flex}.stats[data-astro-cid-hsrnp743]{font-variant-numeric:tabular-nums;grid-template-columns:1fr auto 1fr;font-size:clamp(.76rem,2.3vw,.9rem);display:grid}.stats[data-astro-cid-hsrnp743]>[data-astro-cid-hsrnp743]:last-child{text-align:right}.saved[data-astro-cid-hsrnp743]{color:var(--accent)}svg[data-astro-cid-hsrnp743]{background:radial-gradient(var(--line) 1px, transparent 1px) center / 14px 14px var(--surface);border-radius:6px;width:100%;margin-block:1rem;display:block}.tour[data-astro-cid-hsrnp743] figcaption[data-astro-cid-hsrnp743]{color:var(--muted);text-align:left;margin-bottom:1rem}button[data-astro-cid-hsrnp743]{border:1px solid var(--line);min-height:44px;color:inherit;font:inherit;cursor:pointer;background:0 0;border-radius:6px;padding:.5rem 1rem;font-weight:550}.run[data-astro-cid-hsrnp743]{min-width:7rem;color:var(--bg);background:var(--fg)}button[data-astro-cid-hsrnp743]:disabled{cursor:default;opacity:.5}button[data-astro-cid-hsrnp743]:enabled:hover,button[data-astro-cid-hsrnp743]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.announcement[data-astro-cid-hsrnp743]{clip-path:inset(50%);width:1px;height:1px;position:absolute;overflow:hidden}@media (width<=520px){polygon[data-astro-cid-hsrnp743]{stroke-width:3px}circle[data-astro-cid-hsrnp743]{r:8px}}@media (width<=380px){button[data-astro-cid-hsrnp743]{padding-inline:.5rem}.run[data-astro-cid-hsrnp743]{min-width:6.5rem}.long[data-astro-cid-hsrnp743]{display:none}}
+</style></head><body data-astro-cid-ju4pidww><a class="skip" href="#main" data-astro-cid-ju4pidww>Skip to content</a><header class="wrap" data-astro-cid-ju4pidww><a class="wordmark" href="/" aria-label="Dave home" data-astro-cid-qisgtjgl><svg viewBox="0 0 44 44" aria-hidden="true" width="22" height="22" data-astro-cid-qisgtjgl><path d="M15 8L30 22L15 35" fill="none" stroke="currentColor" stroke-width="4" data-astro-cid-qisgtjgl></path></svg>dave</a><nav aria-label="Site" data-astro-cid-ju4pidww><a href="/projects/" data-astro-cid-ju4pidww>Projects</a><a href="/about/" data-astro-cid-ju4pidww>About</a><a href="https://github.com/daveai" rel="me" data-astro-cid-ju4pidww>GitHub</a></nav></header><main class="wrap" id="main" data-astro-cid-ju4pidww><article data-astro-cid-ruv7hgo6><time datetime="2020-02-03T00:00:00.000Z" data-astro-cid-ruv7hgo6>3 February 2020</time><h1 data-astro-cid-ruv7hgo6>Python, GAs, TSP and a lot of Optimization</h1><picture><source srcset="/_astro/network.CsMkd8pg_tYHeO.avif 320w, /_astro/network.CsMkd8pg_Z2b6AIr.avif 480w, /_astro/network.CsMkd8pg_ZRLLqm.avif 640w, /_astro/network.CsMkd8pg_Z3cgsO.avif 720w, /_astro/network.CsMkd8pg_Z1HlobO.avif 864w, /_astro/network.CsMkd8pg_ZRGO2A.avif 945w" type="image/avif" sizes="(min-width: 59rem) 53rem, 90vw"><img src="/_astro/network.CsMkd8pg_Z1JF7bX.webp" srcset="/_astro/network.CsMkd8pg_rEYeF.webp 320w, /_astro/network.CsMkd8pg_Z2dqjIA.webp 480w, /_astro/network.CsMkd8pg_ZU6uqv.webp 640w, /_astro/network.CsMkd8pg_Z5vYsX.webp 720w, /_astro/network.CsMkd8pg_Z1JF7bX.webp 864w, /_astro/network.CsMkd8pg_ZU1x2J.webp 945w" alt sizes="(min-width: 59rem) 53rem, 90vw" loading="eager" decoding="sync" fetchpriority="high" width="864" height="344"></picture><div class="prose" data-astro-cid-ruv7hgo6><p>Together with some friends we built a python library for Genetic Algorithms (GAs), specifically aimed at constraint optimization problems. The core focus was on building a well-performing GA for solving the Travelling Salesman Problem (TSP). TSP is a commonly studied NP-hard problem in computational optimization; essentially, given a list of cities we need to determine the best possible route - the shortest possible route.</p>
+<div id="demo"><figure class="tour" aria-label="Interactive traveling salesman problem" data-astro-cid-hsrnp743><div class="stats" data-astro-cid-hsrnp743><span data-astro-cid-hsrnp743>24 cities</span><span data-astro-cid-hsrnp743>Gen<span class="long" data-astro-cid-hsrnp743>eration</span> <b class="generation" data-astro-cid-hsrnp743>0</b> / 100</span><span data-astro-cid-hsrnp743>Saved <b class="saved" data-astro-cid-hsrnp743>0%</b></span></div><svg viewBox="0 0 660 280" role="img" aria-label="Shortest round trip found so far" data-astro-cid-hsrnp743><polygon points="38,65 170,197 143,37 326,133 239,225 415,187 462,76 578,189 530,35 343,61 441,242 561,96 625,42 607,237 491,142 361,217 264,73 95,126 202,117 60,217 35,148 123,244 285,163 198,68" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" data-astro-cid-hsrnp743></polygon><circle cx="38" cy="65" r="6" fill="var(--fg)" stroke="var(--bg)" stroke-width="2" data-astro-cid-hsrnp743></circle><circle cx="170" cy="197" r="6" fill="var(--fg)" stroke="var(--bg)" stroke-width="2" data-astro-cid-hsrnp743></circle><circle cx="143" cy="37" r="6" fill="var(--fg)" stroke="var(--bg)" stroke-width="2" data-astro-cid-hsrnp743></circle><circle cx="326" cy="133" r="6" fill="var(--fg)" stroke="var(--bg)" stroke-width="2" data-astro-cid-hsrnp743></circle><circle cx="239" cy="225" r="6" fill="var(--fg)" stroke="var(--bg)" stroke-width="2" data-astro-cid-hsrnp743></circle><circle cx="415" cy="187" r="6" fill="var(--fg)" stroke="var(--bg)" stroke-width="2" data-astro-cid-hsrnp743></circle><circle cx="462" cy="76" r="6" fill="var(--fg)" stroke="var(--bg)" stroke-width="2" data-astro-cid-hsrnp743></circle><circle cx="578" cy="189" r="6" fill="var(--fg)" stroke="var(--bg)" stroke-width="2" data-astro-cid-hsrnp743></circle><circle cx="530" cy="35" r="6" fill="var(--fg)" stroke="var(--bg)" stroke-width="2" data-astro-cid-hsrnp743></circle><circle cx="343" cy="61" r="6" fill="var(--fg)" stroke="var(--bg)" stroke-width="2" data-astro-cid-hsrnp743></circle><circle cx="441" cy="242" r="6" fill="var(--fg)" stroke="var(--bg)" stroke-width="2" data-astro-cid-hsrnp743></circle><circle cx="561" cy="96" r="6" fill="var(--fg)" stroke="var(--bg)" stroke-width="2" data-astro-cid-hsrnp743></circle><circle cx="625" cy="42" r="6" fill="var(--fg)" stroke="var(--bg)" stroke-width="2" data-astro-cid-hsrnp743></circle><circle cx="607" cy="237" r="6" fill="var(--fg)" stroke="var(--bg)" stroke-width="2" data-astro-cid-hsrnp743></circle><circle cx="491" cy="142" r="6" fill="var(--fg)" stroke="var(--bg)" stroke-width="2" data-astro-cid-hsrnp743></circle><circle cx="361" cy="217" r="6" fill="var(--fg)" stroke="var(--bg)" stroke-width="2" data-astro-cid-hsrnp743></circle><circle cx="264" cy="73" r="6" fill="var(--fg)" stroke="var(--bg)" stroke-width="2" data-astro-cid-hsrnp743></circle><circle cx="95" cy="126" r="6" fill="var(--fg)" stroke="var(--bg)" stroke-width="2" data-astro-cid-hsrnp743></circle><circle cx="202" cy="117" r="6" fill="var(--fg)" stroke="var(--bg)" stroke-width="2" data-astro-cid-hsrnp743></circle><circle cx="60" cy="217" r="6" fill="var(--fg)" stroke="var(--bg)" stroke-width="2" data-astro-cid-hsrnp743></circle><circle cx="35" cy="148" r="6" fill="var(--fg)" stroke="var(--bg)" stroke-width="2" data-astro-cid-hsrnp743></circle><circle cx="123" cy="244" r="6" fill="var(--fg)" stroke="var(--bg)" stroke-width="2" data-astro-cid-hsrnp743></circle><circle cx="285" cy="163" r="6" fill="var(--fg)" stroke="var(--bg)" stroke-width="2" data-astro-cid-hsrnp743></circle><circle cx="198" cy="68" r="6" fill="var(--fg)" stroke="var(--bg)" stroke-width="2" data-astro-cid-hsrnp743></circle></svg><figcaption data-astro-cid-hsrnp743>Each generation keeps the shortest round trip and tests 19 new routes. It combines parts of two tours or reverses a section of one.</figcaption><div class="controls" data-limit="100" data-astro-cid-hsrnp743><button type="button" class="run" disabled data-astro-cid-hsrnp743>Run</button><button type="button" class="step" disabled data-astro-cid-hsrnp743>Step</button><button type="button" class="reset" disabled data-astro-cid-hsrnp743>Reset</button></div><span class="announcement" role="status" data-astro-cid-hsrnp743></span></figure><script type="module">document.querySelectorAll(`.tour`).forEach(function(e){let t=e.querySelector(`polygon`),n=e.querySelector(`.controls`),r=Number(n.dataset.limit),i=e.querySelector(`.run`),a=e.querySelector(`.step`),o=e.querySelector(`.reset`),s=e.querySelector(`.generation`),c=e.querySelector(`.saved`),l=e.querySelector(`.announcement`),u=Array.from(t.points,({x:e,y:t})=>[e,t]),d=u.map(([e,t])=>u.map(([n,r])=>Math.hypot(e-n,t-r))),f=u.length;function p(e){return{route:e,length:e.reduce((t,n,r)=>t+d[n][e[(r+1)%f]],0)}}let m=p(u.map((e,t)=>t)),h=[m],g=0,_;function v(){let e=()=>Math.floor(Math.random()*h.length);return h[Math.min(e(),e(),e())].route}function y(){let e=v().slice();if(Math.random()<.15){e.length=1+Math.floor(Math.random()*(f-1));for(let t of v())e.includes(t)||e.push(t)}let t=Math.floor(Math.random()*f),n=(t+1+Math.floor(Math.random()*(f-1)))%f,r=Math.min(t,n),i=Math.max(t,n)+1;return e.splice(r,i-r,...e.slice(r,i).reverse()),p(e)}function b(){let e=h[0];t.setAttribute(`points`,e.route.map(e=>u[e]).join(` `)),s.textContent=String(g),c.textContent=Math.round(100*(1-e.length/m.length))+`%`;let n=_!==void 0,d=g===r;i.textContent=n?`Pause`:d?`Run again`:g?`Resume`:`Run`,i.disabled=!1,a.disabled=n||d,o.disabled=!g&&!n,n||(l.textContent=`Generation ${g}. Distance saved ${c.textContent}.`)}function x(){window.clearInterval(_),_=void 0}function S(){g>=r||(h=[h[0],...Array.from({length:19},y)].sort((e,t)=>e.length-t.length),++g===r&&x(),b())}function C(){x(),g=0,h=[m]}i.onclick=()=>{_===void 0?(g===r&&C(),_=window.setInterval(S,85)):x(),b()},a.onclick=S,o.onclick=()=>{C(),b()},b()});</script></div>
+<p>The <a href="https://github.com/daveai/GA_Library">genetic algorithm library is on GitHub</a>.</p>
 <p>The team: <a href="https://github.com/daveai">daveai</a> - <a href="https://github.com/ruifcruz">ruifcruz</a> - <a href="https://github.com/GustavoFabricio">GustavoFabricio</a> - <a href="https://github.com/statoconfusionale">statoconfusionale</a></p>
 <p>We built our GAs on top of the core framework provided by <a href="https://www.linkedin.com/in/fernando-peres-origamiai/">Fernando Perez</a></p>
-<p>Firstly, we set down the decision variables for the TSP GA. Classic TSP determines that cities should be visited only once and that the salesman return to their original destination at the end of the trip. To encode this we simply used a permutation of the length of total cities. We include the &ldquo;home-trip&rdquo; in the fitness function (the function which calculates the distance, which in our case represents the fitness of the solution). Given that we want to minimize the distance, it&rsquo;s important to note that all the methods we implemented work with both minimization and maximization constraint optimization problems.</p>
-<p>For the city data we implemented our GA to work both with a matrix of coordinates, as well as simply supplying the coordinates of the cities - from which we then build a matrix of coordinates. From our research in the literature, TSP doesn&rsquo;t typically specify a starting city, which means there are at least as many global solutions as there are cities - as the global optima permutation would have the same fitness starting at any city within that permutation.</p>
-<pre tabindex="0"><code>from scipy.spatial.distance import squareform, pdist
-import numpy
-
-def coordsToDist(coords):
-    &#34;&#34;&#34;
-    Util function to transform a table of coords into a matrix of distances
-    param coords: list of N rows and 2 columns (x and y)
-    return matrix of NxN distances
-    &#34;&#34;&#34;
-    coordinates_array = numpy.array(coords)
-    dist_array = pdist(coordinates_array)
-    return squareform(dist_array)
-</code></pre><p>To initialize a &ldquo;tour&rdquo; we implemented two methods: a purely stochastic one, where we simply create a random permutation, as well as a deterministic one, which creates a tour by selecting a random city and then always appending its nearest available neighbour. The only constraint of TSP is that a tour be a permutation.</p>
-<pre tabindex="0"><code>def build_solution(self):
-    &#34;&#34;&#34;Builds a linear solution for TSP with a specific order of cities&#34;&#34;&#34;
-    solution_representation = []
-    encoding_data = self._encoding.encoding_data
-
-    # Choose an initial random city
-    solution_representation.append(randint(1, len(encoding_data)))
-
-    # Build a solution by appending the closest available city
-    for i in range(len(encoding_data)):
-        dists = [x for x in self._distances[solution_representation[-1] - 1]]
-        sorDist = sorted(dists)
-        for j in sorDist:
-            if (dists.index(j) + 1) not in solution_representation:
-                solution_representation.append(dists.index(j) + 1)
-                break
-
-    solution = LinearSolution(
-        representation=solution_representation, encoding_rule=self._encoding_rule
-    )
-    return solution
-</code></pre><p>When thinking about the TSP GA we wanted to achieve good fitness, but also find solutions quickly. Therefore, we constantly profiled our code and managed to reduce execution time by roughly 85% by keeping computational intensity in mind, with some minor memory enhancements. Initially all new offsprings were deepcopied - and since individuals were classes, deepcopy recursively iterated over every individual. We instead implemented a simple_copy function within the class, which is much quicker yet preserves all the metadata of the offspring.</p>
+<p>Firstly, we set down the decision variables for the TSP GA. Classic TSP determines that cities should be visited only once and that the salesman return to their original destination at the end of the trip. To encode this we simply used a permutation of the length of total cities. We include the “home-trip” in the fitness function (the function which calculates the distance, which in our case represents the fitness of the solution). Given that we want to minimize the distance, it’s important to note that all the methods we implemented work with both minimization and maximization constraint optimization problems.</p>
+<p>For the city data we implemented our GA to work both with a matrix of coordinates, as well as simply supplying the coordinates of the cities - from which we then build a matrix of coordinates. From our research in the literature, TSP doesn’t typically specify a starting city, which means there are at least as many global solutions as there are cities - as the global optima permutation would have the same fitness starting at any city within that permutation.</p>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3;overflow-x:auto" tabindex="0" data-language="python"><code><span class="line"><span style="color:#FF7B72">from</span><span style="color:#E6EDF3"> scipy.spatial.distance </span><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> squareform, pdist</span></span>
+<span class="line"><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> numpy</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">def</span><span style="color:#D2A8FF"> coordsToDist</span><span style="color:#E6EDF3">(coords):</span></span>
+<span class="line"><span style="color:#A5D6FF">    &quot;&quot;&quot;</span></span>
+<span class="line"><span style="color:#A5D6FF">    Util function to transform a table of coords into a matrix of distances</span></span>
+<span class="line"><span style="color:#A5D6FF">    param coords: list of N rows and 2 columns (x and y)</span></span>
+<span class="line"><span style="color:#A5D6FF">    return matrix of NxN distances</span></span>
+<span class="line"><span style="color:#A5D6FF">    &quot;&quot;&quot;</span></span>
+<span class="line"><span style="color:#E6EDF3">    coordinates_array </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> numpy.array(coords)</span></span>
+<span class="line"><span style="color:#E6EDF3">    dist_array </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> pdist(coordinates_array)</span></span>
+<span class="line"><span style="color:#FF7B72">    return</span><span style="color:#E6EDF3"> squareform(dist_array)</span></span></code></pre>
+<p>To initialize a “tour” we implemented two methods: a purely stochastic one, where we simply create a random permutation, as well as a deterministic one, which creates a tour by selecting a random city and then always appending its nearest available neighbour. The only constraint of TSP is that a tour be a permutation.</p>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3;overflow-x:auto" tabindex="0" data-language="python"><code><span class="line"><span style="color:#FF7B72">def</span><span style="color:#D2A8FF"> build_solution</span><span style="color:#E6EDF3">(self):</span></span>
+<span class="line"><span style="color:#A5D6FF">    &quot;&quot;&quot;Builds a linear solution for TSP with a specific order of cities&quot;&quot;&quot;</span></span>
+<span class="line"><span style="color:#E6EDF3">    solution_representation </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> []</span></span>
+<span class="line"><span style="color:#E6EDF3">    encoding_data </span><span style="color:#FF7B72">=</span><span style="color:#79C0FF"> self</span><span style="color:#E6EDF3">._encoding.encoding_data</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#8B949E">    # Choose an initial random city</span></span>
+<span class="line"><span style="color:#E6EDF3">    solution_representation.append(randint(</span><span style="color:#79C0FF">1</span><span style="color:#E6EDF3">, </span><span style="color:#79C0FF">len</span><span style="color:#E6EDF3">(encoding_data)))</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#8B949E">    # Build a solution by appending the closest available city</span></span>
+<span class="line"><span style="color:#FF7B72">    for</span><span style="color:#E6EDF3"> i </span><span style="color:#FF7B72">in</span><span style="color:#79C0FF"> range</span><span style="color:#E6EDF3">(</span><span style="color:#79C0FF">len</span><span style="color:#E6EDF3">(encoding_data)):</span></span>
+<span class="line"><span style="color:#E6EDF3">        dists </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> [x </span><span style="color:#FF7B72">for</span><span style="color:#E6EDF3"> x </span><span style="color:#FF7B72">in</span><span style="color:#79C0FF"> self</span><span style="color:#E6EDF3">._distances[solution_representation[</span><span style="color:#FF7B72">-</span><span style="color:#79C0FF">1</span><span style="color:#E6EDF3">] </span><span style="color:#FF7B72">-</span><span style="color:#79C0FF"> 1</span><span style="color:#E6EDF3">]]</span></span>
+<span class="line"><span style="color:#E6EDF3">        sorDist </span><span style="color:#FF7B72">=</span><span style="color:#79C0FF"> sorted</span><span style="color:#E6EDF3">(dists)</span></span>
+<span class="line"><span style="color:#FF7B72">        for</span><span style="color:#E6EDF3"> j </span><span style="color:#FF7B72">in</span><span style="color:#E6EDF3"> sorDist:</span></span>
+<span class="line"><span style="color:#FF7B72">            if</span><span style="color:#E6EDF3"> (dists.index(j) </span><span style="color:#FF7B72">+</span><span style="color:#79C0FF"> 1</span><span style="color:#E6EDF3">) </span><span style="color:#FF7B72">not</span><span style="color:#FF7B72"> in</span><span style="color:#E6EDF3"> solution_representation:</span></span>
+<span class="line"><span style="color:#E6EDF3">                solution_representation.append(dists.index(j) </span><span style="color:#FF7B72">+</span><span style="color:#79C0FF"> 1</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"><span style="color:#FF7B72">                break</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E6EDF3">    solution </span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3"> LinearSolution(</span></span>
+<span class="line"><span style="color:#FFA657">        representation</span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3">solution_representation, </span><span style="color:#FFA657">encoding_rule</span><span style="color:#FF7B72">=</span><span style="color:#79C0FF">self</span><span style="color:#E6EDF3">._encoding_rule</span></span>
+<span class="line"><span style="color:#E6EDF3">    )</span></span>
+<span class="line"><span style="color:#FF7B72">    return</span><span style="color:#E6EDF3"> solution</span></span></code></pre>
+<p>When thinking about the TSP GA we wanted to achieve good fitness, but also find solutions quickly. Therefore, we constantly profiled our code and managed to reduce execution time by roughly 85% by keeping computational intensity in mind, with some minor memory enhancements. Initially all new offsprings were deepcopied - and since individuals were classes, deepcopy recursively iterated over every individual. We instead implemented a simple_copy function within the class, which is much quicker yet preserves all the metadata of the offspring.</p>
 <p>We implemented all of the operators below (these were implemented agnostically from TSP, and can be simply used with any GA problem):</p>
-<p><img src="/img/tsp_implementations.png" alt=""></p>
-<p>Below are some benchmarks, based on popular TSP datasets retrieved from Universität Heidelberg. Discrete and Combinatorial Optimization. Available at: <a href="http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/">http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/</a>
+<p><img src="/_astro/tsp_implementations.C4H04GEW_1j9uBg.webp" alt="Table of genetic operators for initialization, parent selection, crossover, mutation and replacement" loading="lazy" decoding="async" width="864" height="707"></p>
+<p>Below are some benchmarks, based on popular TSP datasets retrieved from Universität Heidelberg. Discrete and Combinatorial Optimization. Available at: <a href="https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/tspindex.html">TSPLIB95</a>
 As we can see the GA comes close to global optima in most datasets, and it does so within seconds.</p>
-<p><img src="/img/tsp_bench.png" alt=""></p>
+<p><img src="/_astro/tsp_bench.CJ1yA-wA_RHEvH.webp" alt="Benchmark results comparing known optimum, best and average tour length, and run time on ten TSPLIB datasets" loading="lazy" decoding="async" width="821" height="385"></p>
 <p>We also coded a GA Optimizer GA (a GA to optimize the parameters of our TSP GA), which ran over a number of hours to fine tune the parameters of our TSP GA, the optimal parameters we found are these:</p>
-<pre tabindex="0"><code>Parameters: {
-    &#34;Population-Size&#34;: 20,
-    &#34;Number-of-Generations&#34;: 1000,
-    &#34;Crossover-Probability&#34;: 0.1,
-    &#34;Mutation-Probability&#34;: 0.8,
-    &#34;Initialization-Approach&#34;: initialize_using_hc,
-    &#34;Selection-Approach&#34;: TournamentSelection,
-    &#34;Tournament-Size&#34;: 20,
-    &#34;Crossover-Approach&#34;: pmx_crossover, 
-    Mutation-Aproach&#34;: inversion_mutation,
-    &#34;Replacement-Approach&#34;: elitism_replacement}
-</code></pre><p>It intuitively makes sense that crossover has a low probability given that a tour makes gradual improvements through mutations, and crossovers move more cities around. Imagine for instance we&rsquo;re at the final generations and have a decent fitness, it&rsquo;s more likely we can &ldquo;close an edge&rdquo; through mutation and increase fitness than by using crossover which will alter the position of many cities. This holds true even with specific crossover techniques aimed specifically at TSP.</p>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3;overflow-x:auto" tabindex="0" data-language="text"><code><span class="line"><span>Parameters: {</span></span>
+<span class="line"><span>    &quot;Population-Size&quot;: 20,</span></span>
+<span class="line"><span>    &quot;Number-of-Generations&quot;: 1000,</span></span>
+<span class="line"><span>    &quot;Crossover-Probability&quot;: 0.1,</span></span>
+<span class="line"><span>    &quot;Mutation-Probability&quot;: 0.8,</span></span>
+<span class="line"><span>    &quot;Initialization-Approach&quot;: initialize_using_hc,</span></span>
+<span class="line"><span>    &quot;Selection-Approach&quot;: TournamentSelection,</span></span>
+<span class="line"><span>    &quot;Tournament-Size&quot;: 20,</span></span>
+<span class="line"><span>    &quot;Crossover-Approach&quot;: pmx_crossover,</span></span>
+<span class="line"><span>    Mutation-Aproach&quot;: inversion_mutation,</span></span>
+<span class="line"><span>    &quot;Replacement-Approach&quot;: elitism_replacement}</span></span></code></pre>
+<p>It intuitively makes sense that crossover has a low probability given that a tour makes gradual improvements through mutations, and crossovers move more cities around. Imagine for instance we’re at the final generations and have a decent fitness, it’s more likely we can “close an edge” through mutation and increase fitness than by using crossover which will alter the position of many cities. This holds true even with specific crossover techniques aimed specifically at TSP.</p>
 <p>For further reading on TSP and GAs I can recommend:</p>
 <p>Dueck, G. and Scheuer, T. (1990). Threshold accepting: A general purpose optimization algorithm appearing superior to simulated annealing. Journal of Computational Physics, 90(1), pp.161-175.</p>
 <p>Eiben, A. and Smith, J. (2015). Introduction to Evolutionary Computing, Second Edition. 2nd ed. Berlin Heidelberg: Springer.</p>
 <p>Larrañaga, P., Kuijpers, C., Murga, R., Inza, I. and Dizdarevic, S. (1999). Artificial Intelligence Review, 13(2), pp.129-170.</p>
-<p>Lin, S. and Kernighan, B. (1973). An Effective Heuristic Algorithm for the Traveling-Salesman Problem. Operations Research, 21(2), pp.498-516.</p>
-
-    </div>
-    
-      
-        <div class="pagination">
-          <div class="pagination__title">
-            <span class="pagination__title-h"
-              >Read other posts</span
-            >
-            <hr />
-          </div>
-          <div class="pagination__buttons">
-            
-              <span class="button previous">
-                <a href="https://dave.xn--tckwe/posts/hotel-tonight-prices/">
-                  <span class="button__icon">←</span>
-                  <span class="button__text">When should I book my room on Hotel Tonight?</span>
-                </a>
-              </span>
-            
-            
-          </div>
-        </div>
-      
-    
-
-    
-      
-        
-
-      
-    
-  </div>
-
-      </div>
-
-      
-        <footer class="footer">
-  <div class="footer__inner">
-    
-      <a
-  href="/"
-  class="logo"
-  style="text-decoration: none;"
->
-  
-    <span class="logo__mark"><svg xmlns="http://www.w3.org/2000/svg" class="greater-icon" viewBox="0 0 44 44">
-  <path fill="none" d="M15 8l14.729 14.382L15 35.367" />
-</svg>
-</span>
-    <span class="logo__text"
-      >dave</span
-    >
-    <span class="logo__cursor"></span>
-  
-</a>
-
-      <div class="copyright">
-        <span
-          >© 2022 Powered by
-          <a href="https://gohugo.io" target="_blank" rel="noopener">Hugo</a></span
-        >
-        <span
-          >Theme created by
-          <a href="https://twitter.com/panr" target="_blank" rel="noopener">panr</a></span
-        >
-      </div>
-    
-  </div>
-</footer>
-
-<script src="https://dave.xn--tckwe/assets/main.js"></script>
-<script src="https://dave.xn--tckwe/assets/prism.js"></script>
-
-
-      
-    </div>
-
-    
-  </body>
-</html>
+<p>Lin, S. and Kernighan, B. (1973). An Effective Heuristic Algorithm for the Traveling-Salesman Problem. Operations Research, 21(2), pp.498-516.</p></div><a class="archive" href="/posts/" data-astro-cid-ruv7hgo6>← All writing</a></article></main><footer data-astro-cid-ju4pidww><div class="wrap" data-astro-cid-ju4pidww><a class="wordmark" href="/" aria-label="Dave home" data-astro-cid-qisgtjgl><svg viewBox="0 0 44 44" aria-hidden="true" width="22" height="22" data-astro-cid-qisgtjgl><path d="M15 8L30 22L15 35" fill="none" stroke="currentColor" stroke-width="4" data-astro-cid-qisgtjgl></path></svg>dave</a><a href="/index.xml" data-astro-cid-ju4pidww>RSS</a><a href="https://github.com/daveai" rel="me" data-astro-cid-ju4pidww>GitHub</a><button id="theme" aria-label="Dark mode" hidden data-astro-cid-ju4pidww><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" data-astro-cid-ju4pidww><path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 2a8 8 0 0 0 0 16Z" data-astro-cid-ju4pidww></path></svg></button></div></footer><script type="module">var e=document.querySelector(`#theme`),t=document.documentElement;e.hidden=!1,e.setAttribute(`aria-pressed`,String(t.dataset.theme===`dark`)),e.addEventListener(`click`,()=>{let n=t.dataset.theme!==`dark`;t.dataset.theme=n?`dark`:`light`,e.setAttribute(`aria-pressed`,String(n));try{localStorage.setItem(`theme`,t.dataset.theme)}catch{}});</script></body></html>

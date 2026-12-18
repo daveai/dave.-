@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dave.xn--tckwe/sitemap-index.xml

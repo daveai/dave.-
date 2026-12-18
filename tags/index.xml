@@ -1,17 +1,1 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>Tags on dave&#39;s site</title>
-    
-    
-    
-    <link>https://dave.xn--tckwe/tags/</link>
-    <description>Recent content in Tags on dave&#39;s site</description>
-    <generator>Hugo -- gohugo.io</generator>
-    <language>en-us</language>
-    
-	<atom:link href="https://dave.xn--tckwe/tags/index.xml" rel="self" type="application/rss+xml" />
-    
-    
-  </channel>
-</rss>
+<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>dave.コム</title><description>Writing by Dave in Tokyo.</description><link>https://dave.xn--tckwe/</link><item><title>$80M Available to Withdraw</title><link>https://dave.xn--tckwe/posts/exploit/</link><guid isPermaLink="true">https://dave.xn--tckwe/posts/exploit/</guid><description>Holy smokes. Periods are multipliers?! Let’s dig in…</description><pubDate>Thu, 20 Oct 2022 00:00:00 GMT</pubDate></item><item><title>Reverse Engineering the HLTV 2.0 Rating</title><link>https://dave.xn--tckwe/posts/reverse-engineering-hltv-rating/</link><guid isPermaLink="true">https://dave.xn--tckwe/posts/reverse-engineering-hltv-rating/</guid><description>Ever since HLTV released their new rating 2.0, they kept the formula behind the rating a secret.</description><pubDate>Sat, 09 Jan 2021 00:00:00 GMT</pubDate></item><item><title>Visualizing the Panama Papers</title><link>https://dave.xn--tckwe/posts/visualizing-data/</link><guid isPermaLink="true">https://dave.xn--tckwe/posts/visualizing-data/</guid><description>Using Dash by Plotly to visualize the panama papers based on jurisdiction popularity and companies opened...</description><pubDate>Mon, 02 Mar 2020 00:00:00 GMT</pubDate></item><item><title>When should I book my room on Hotel Tonight?</title><link>https://dave.xn--tckwe/posts/hotel-tonight-prices/</link><guid isPermaLink="true">https://dave.xn--tckwe/posts/hotel-tonight-prices/</guid><description>I really like Hotel Tonight, but I always wonder if I should wait for prices to drop further, so I scraped their site...</description><pubDate>Sun, 16 Feb 2020 00:00:00 GMT</pubDate></item><item><title>Python, GAs, TSP and a lot of Optimization</title><link>https://dave.xn--tckwe/posts/genetic-algorithm-tsp/</link><guid isPermaLink="true">https://dave.xn--tckwe/posts/genetic-algorithm-tsp/</guid><description>A python library for constraint optimization problems with a number of implementations for genetic algorithm operators...</description><pubDate>Mon, 03 Feb 2020 00:00:00 GMT</pubDate></item></channel></rss>
